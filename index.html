@@ -1,467 +1,215 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Janith Madumal | Portfolio</title>
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- EmailJS -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    
-    <style>
-        :root {
-            --bg-color: #ffffff;
-            --text-color: #222222;
-            --text-muted: #666666;
-            --primary-color: #0d5c3d;
-            --primary-hover: #09452d;
-            --card-bg: #f9fafb;
-            --border-color: #e5e7eb;
-        }
-
-        [data-theme="dark"] {
-            --bg-color: #121212;
-            --text-color: #e0e0e0;
-            --text-muted: #a0a0a0;
-            --primary-color: #10b981;
-            --primary-hover: #059669;
-            --card-bg: #1e1e1e;
-            --border-color: #2d2d2d;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        /* Header & Navigation */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background: var(--bg-color);
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 8%;
-            z-index: 1000;
-        }
-
-        .logo {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--primary-color);
-            text-decoration: none;
-        }
-
-        .navbar {
-            display: flex;
-            gap: 20px;
-            align-items: center;
-        }
-
-        .navbar a {
-            text-decoration: none;
-            color: var(--text-color);
-            font-size: 14px;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .navbar a:hover {
-            color: var(--primary-color);
-        }
-
-        /* Header Controls (Clock & Theme Toggle) */
-        .nav-controls {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .live-clock {
-            font-size: 12px;
-            font-weight: 600;
-            background: var(--card-bg);
-            padding: 5px 10px;
-            border-radius: 4px;
-            border: 1px solid var(--border-color);
-        }
-
-        #theme-toggle {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 50%;
-            width: 32px;
-            height: 32px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: var(--text-color);
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        #menu-icon {
-            display: none;
-            font-size: 20px;
-            cursor: pointer;
-        }
-
-        /* Sections */
-        section {
-            padding: 7rem 8% 4rem;
-            min-height: 90vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .heading {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 2rem;
-            border-left: 4px solid var(--primary-color);
-            padding-left: 10px;
-        }
-
-        /* Home Content */
-        .home-content h1 {
-            font-size: 2.8rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .home-content h3 {
-            font-size: 1.1rem;
-            color: var(--primary-color);
-            margin-bottom: 15px;
-            font-weight: 600;
-        }
-
-        .home-content p {
-            color: var(--text-muted);
-            max-width: 600px;
-            margin-bottom: 25px;
-            font-size: 0.95rem;
-        }
-
-        /* Buttons */
-        .btn-box {
-            display: flex;
-            gap: 15px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 20px;
-            background: var(--primary-color);
-            color: white;
-            border-radius: 5px;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: background 0.2s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn:hover {
-            background: var(--primary-hover);
-        }
-
-        .btn-sec {
-            background: transparent;
-            color: var(--primary-color);
-            border: 1px solid var(--primary-color);
-        }
-
-        .btn-sec:hover {
-            background: var(--primary-color);
-            color: white;
-        }
-
-        /* Grid Cards */
-        .grid-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 20px;
-        }
-
-        .card h3 {
-            font-size: 1.1rem;
-            margin-bottom: 8px;
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 15px;
-        }
-
-        /* CV Viewer */
-        .cv-container {
-            width: 100%;
-            height: 550px;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            background: #fff;
-            margin-top: 15px;
-        }
-
-        /* Contact Form */
-        .contact-form {
-            max-width: 600px;
-            background: var(--card-bg);
-            padding: 25px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            background: var(--bg-color);
-            border: 1px solid var(--border-color);
-            color: var(--text-color);
-            border-radius: 5px;
-            outline: none;
-            font-size: 0.95rem;
-        }
-
-        .form-group textarea {
-            height: 120px;
-            resize: none;
-        }
-
-        /* Social Icons */
-        .social-icons {
-            display: flex;
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .social-icons a {
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            color: var(--text-color);
-            text-decoration: none;
-            transition: 0.2s;
-        }
-
-        .social-icons a:hover {
-            background: var(--primary-color);
-            color: #fff;
-            border-color: var(--primary-color);
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: var(--card-bg);
-            border-top: 1px solid var(--border-color);
-            color: var(--text-muted);
-            font-size: 13px;
-        }
-
-        @media (max-width: 768px) {
-            .navbar {
-                position: absolute;
-                top: 100%;
-                left: -100%;
-                width: 100%;
-                background: var(--bg-color);
-                flex-direction: column;
-                padding: 20px 0;
-                border-bottom: 1px solid var(--border-color);
-                transition: 0.3s;
-            }
-            .navbar.active { left: 0; }
-            #menu-icon { display: block; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Janith Madumal’s portfolio, CA Sri Lanka exam practice and free commerce study tools.">
+<meta name="theme-color" content="#141710">
+<title>Janith Madumal — Portfolio & Study Tools</title>
+<style>
+:root{color-scheme:dark;--bg:#141710;--panel:#20241b;--ink:#f3f1e7;--muted:#bfc1b2;--line:#40453a;--lime:#dcfc83;--onlime:#17200b}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f2e9;--panel:#fffef6;--ink:#202419;--muted:#525849;--line:#d2d6c8;--lime:#dcfc83}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif} a{color:inherit} a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #8ab925;outline-offset:4px} .wrap{width:min(1160px,calc(100% - 3rem));margin:auto} .skip{position:absolute;left:1rem;top:-5rem;background:var(--lime);color:var(--onlime);padding:.5rem;z-index:2}.skip:focus{top:1rem}
+header{border-bottom:1px solid var(--line)} header .wrap,nav,.actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap} header .wrap{min-height:76px;justify-content:space-between;padding-block:.75rem}.brand{font-weight:800;text-decoration:none;display:flex;align-items:center;gap:.65rem}.brand b{background:var(--lime);color:var(--onlime);padding:.45rem .6rem;border-radius:8px}nav a{text-decoration:none;color:var(--muted)} nav a:hover,footer a:hover{text-decoration:underline}
+button,.button{background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-weight:650;min-height:44px;padding:.55rem .9rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button:hover,.button:hover{border-color:var(--ink)}.primary{background:var(--lime);color:var(--onlime);border-color:transparent}
+.hero{display:grid;grid-template-columns:1.28fr 1fr;align-items:stretch;gap:2rem;padding-block:4.5rem 3.5rem}.hero-copy{align-self:center}.kicker{color:var(--muted);font:700 .88rem/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;margin:0 0 .65rem}.hero h1{font-size:clamp(3.6rem,9.1vw,8.3rem);line-height:.86;letter-spacing:-.09em;margin:.15em 0 .22em}.hero p:not(.kicker){max-width:34rem;color:var(--muted);margin:0 0 1.6rem}.art{position:relative;min-height:345px;overflow:hidden;isolation:isolate;border-radius:16px;background:#dcfc83;color:#182111;display:flex;align-items:center;justify-content:center}.art:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 65% 65%,transparent 0 17px,#17200b36 18px 19px,transparent 20px 25px);transform:rotate(-23deg) scale(1.4);z-index:-1}.art strong{font-size:clamp(7rem,17vw,15rem);letter-spacing:-.13em;line-height:1;transform:translateX(-.065em);font-weight:900}.art small{position:absolute;bottom:1.05rem;left:1.2rem;background:#182111;color:#dcfc83;padding:.35rem .6rem;border-radius:4px;font:700 .85rem ui-monospace,monospace}
+section{scroll-margin-top:1rem;padding:2.5rem 0;border-top:1px solid var(--line)}h2{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.06em;line-height:1.1;margin:0 0 1rem}h3{margin:0 0 .5rem;font-size:1.3rem;line-height:1.25}section p{color:var(--muted)}.section-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}.section-top h2{margin:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.exam-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:1.25rem;min-width:0}.card p{margin:.4rem 0 1rem}.card form,.fields{display:grid;gap:.65rem}form label{display:grid;gap:.22rem;font-size:.9rem} input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:inherit;border-radius:6px;padding:.43rem .55rem;min-height:40px}.fields{grid-template-columns:1fr 1fr}.result{display:block;margin-top:.8rem;white-space:pre-line;overflow-wrap:anywhere}.result:empty{display:none}.clock{font:700 clamp(2.5rem,5vw,4rem)/1.2 ui-monospace,monospace;letter-spacing:-.07em;margin:1rem 0}.tasks{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.6rem}.tasks li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5rem}.tasks label{display:flex;gap:.5rem;align-items:center;overflow-wrap:anywhere;min-width:0}.tasks input{width:1.1rem;min-height:auto;flex:none}.tasks input:checked+span{text-decoration:line-through;color:var(--muted)}.split{display:grid;grid-template-columns:1.25fr 1fr;gap:1.5rem}.social{display:flex;justify-content:space-between;gap:.5rem;padding:.65rem 0;border-top:1px solid var(--line);text-decoration:none;flex-wrap:wrap}.social:hover{text-decoration:underline}.social span{color:var(--muted)}footer{border-top:1px solid var(--line);color:var(--muted);padding:1.25rem 0}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:900px){.grid:not(.exam-grid){grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.wrap{width:calc(100% - 2rem)}.hero,.grid,.grid:not(.exam-grid),.split{grid-template-columns:1fr}.hero{padding-block:2.8rem 2rem;gap:1.5rem}.art{min-height:220px}header .wrap{gap:.55rem}nav{gap:.6rem 1rem}nav a{padding-block:.4rem}}
+</style>
 </head>
 <body>
+<a class="skip" href="#home">Skip to content</a>
+<header><div class="wrap">
+<a class="brand" href="#home"><b aria-hidden="true">JM</b> Janith Madumal</a>
+<nav aria-label="Main navigation"><a href="#projects">Exams</a><a href="#tools">Tools</a><a href="#about">About</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
+<button type="button" id="theme" aria-pressed="false">Light mode</button>
+</div></header>
+<main class="wrap" id="home">
+<div class="hero">
+<div class="hero-copy"><p class="kicker">Commerce · Accounting · Tech</p><h1>Janith<br>Madumal</h1><p>I’m a 20-year-old commerce student from Badalkumbura, Sri Lanka. I build study tools for accounting and management students.</p>
+<div class="actions"><a class="button primary" href="#tools">Explore study tools</a><a class="button" href="#projects">Practice a CBT exam</a></div></div>
+<div class="art" aria-hidden="true"><strong>JM</strong><small>BADALKUMBURA, SRI LANKA</small></div>
+</div>
+<section id="projects"><div class="section-top"><h2>CA exam practice</h2></div>
+<div class="grid exam-grid">
+<article class="card"><p class="kicker">CA Sri Lanka · BL-25-1</p><h3>Fundamentals of Financial Reporting</h3><p>Practice with randomized questions and instant scoring.</p><a class="button" data-existing href="CA_SriLanka_BL251_Fundamentals_Financial_Reporting_CBT_Simulator.html">Open BL-25-1 simulator</a></article>
+<article class="card"><p class="kicker">CA Sri Lanka · BL-25-4</p><h3>Business Fundamentals, Law &amp; Tax</h3><p>Practice with the Sinhala CBT exam simulator.</p><a class="button" data-existing href="CA_SriLanka_BL254_CBT_Real_Exam_Simulator_Sinhala.html">Open BL-25-4 simulator</a></article>
+</div></section>
+<section id="tools"><div class="section-top"><h2>Study toolkit</h2><a class="button" data-existing href="tools.html">Open full management toolkit</a></div>
+<div class="grid">
+<article class="card"><h3>Labour variance calculator</h3><p>Calculate rate, efficiency and total labour cost variances in LKR.</p>
+<form id="variance"><div class="fields">
+<label>Standard hours for actual output<input name="standardHours" type="number" min="0" step="any" required value="10000"></label>
+<label>Actual hours worked<input name="actualHours" type="number" min="0" step="any" required></label>
+<label>Standard hourly rate<input name="standardRate" type="number" min="0" step="any" required value="150"></label>
+<label>Actual hourly rate<input name="actualRate" type="number" min="0" step="any" required></label>
+</div><button class="primary">Calculate variances</button></form><output class="result" id="variance-result" role="status"></output>
+</article>
+<article class="card"><h3>Study timer</h3><p>Set a focus session from 1 to 120 minutes.</p>
+<form id="timer-form"><label>Minutes<input id="minutes" type="number" min="1" max="120" value="25" required></label>
+<div class="clock" id="clock" role="timer">25:00</div>
+<div class="actions"><button class="primary" id="timer-toggle">Start</button><button type="button" id="timer-reset">Reset</button></div></form>
+<p id="timer-status" role="status"></p></article>
+<article class="card"><h3>Revision checklist</h3><p>Your topics are saved in this browser.</p>
+<form id="revision"><label>Topic<input id="topic" maxlength="100" placeholder="e.g. Standard costing" required></label><button class="primary">Add topic</button></form>
+<ul class="tasks" id="tasks"></ul><p id="task-status" role="status"></p>
+</article>
+</div></section>
+<section id="about" class="split">
+<div><h2>About me</h2><p>I completed my G.C.E. Advanced Level in 2025 in the Commerce stream with Accounting A, Business Studies B and ICT C. My Monaragala district rank was 100.</p><p>I’m pursuing Chartered Accounting Level 1 and preparing for a management degree at Rajarata University.</p></div>
+<div class="card" id="cv"><h3>Curriculum vitae</h3><p>View or save my CV as a PDF.</p><div class="actions"><a class="button" data-existing href="Janith_Madumal_CV.pdf">View CV</a><a class="button" data-existing href="Janith_Madumal_CV.pdf" download>Download CV</a></div></div>
+</section>
+<section id="contact" class="split"><div><h2>Connect with me</h2><p>Find me on Instagram and TikTok as @janith.irl.</p></div>
+<div><a class="social" href="https://www.instagram.com/janith.irl/"><strong>Instagram</strong><span>@janith.irl</span></a><a class="social" href="https://www.tiktok.com/@janith.irl"><strong>TikTok</strong><span>@janith.irl</span></a><a class="social" href="https://github.com/janith196"><strong>GitHub</strong><span>@janith196</span></a></div>
+</section>
+</main>
+<footer><div class="wrap">© <span id="year">2026</span> Janith Madumal</div></footer>
+<script>
+const byId = id => document.getElementById(id);
+function read(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+  catch { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch { return false; }
+}
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const light = theme === 'light';
+  byId('theme').textContent = light ? 'Dark mode' : 'Light mode';
+  byId('theme').setAttribute('aria-pressed', String(light));
+}
+setTheme(read('janith-theme', 'dark'));
+byId('theme').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  setTheme(next);
+  save('janith-theme', next);
+});
 
-    <header>
-        <a href="#home" class="logo">Janith Madumal</a>
-        
-        <nav class="navbar" id="navbar">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#projects">Exams</a>
-            <a href="#cv">CV</a>
-            <a href="#contact">Contact</a>
-        </nav>
+const money = new Intl.NumberFormat('en-LK', {style:'currency', currency:'LKR'});
+function varianceLabel(amount) {
+  const rounded = Number(Math.abs(amount).toFixed(2));
+  if (!rounded) return money.format(0);
+  return money.format(rounded) + (amount > 0 ? ' favourable' : ' adverse');
+}
+byId('variance').addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(event.currentTarget);
+  const standardHours = Number(data.get('standardHours'));
+  const actualHours = Number(data.get('actualHours'));
+  const standardRate = Number(data.get('standardRate'));
+  const actualRate = Number(data.get('actualRate'));
+  const rate = actualHours * (standardRate - actualRate);
+  const efficiency = (standardHours - actualHours) * standardRate;
+  const total = rate + efficiency;
+  byId('variance-result').textContent = [rate, efficiency, total].every(Number.isFinite)
+    ? ['Rate: ' + varianceLabel(rate), 'Efficiency: ' + varianceLabel(efficiency), 'Total: ' + varianceLabel(total)].join('\n')
+    : 'Enter smaller values to calculate the variances.';
+});
 
-        <div class="nav-controls">
-            <div id="clock" class="live-clock"><span id="time-display">--:--:--</span></div>
-            <button id="theme-toggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
-            <div id="menu-icon"><i class="fas fa-bars"></i></div>
-        </div>
-    </header>
+const minutes = byId('minutes');
+let remaining = Number(minutes.value) * 60;
+let deadline = 0;
+let interval;
+function drawTime() {
+  const pad = value => String(value).padStart(2, '0');
+  byId('clock').textContent = pad(Math.floor(remaining / 60)) + ':' + pad(remaining % 60);
+}
+function stopTimer(label) {
+  clearInterval(interval);
+  deadline = 0;
+  minutes.disabled = false;
+  byId('timer-toggle').textContent = label;
+}
+function resetTimer() {
+  stopTimer('Start');
+  if (minutes.validity.valid) remaining = Number(minutes.value) * 60;
+  byId('timer-status').textContent = '';
+  drawTime();
+}
+function tick() {
+  remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+  drawTime();
+  if (remaining === 0) {
+    stopTimer('Start');
+    byId('timer-status').textContent = 'Focus session complete.';
+  }
+}
+minutes.addEventListener('input', resetTimer);
+byId('timer-reset').addEventListener('click', resetTimer);
+byId('timer-form').addEventListener('submit', event => {
+  event.preventDefault();
+  if (deadline) {
+    tick();
+    if (deadline) stopTimer('Resume');
+    return;
+  }
+  if (!remaining) remaining = Number(minutes.value) * 60;
+  deadline = Date.now() + remaining * 1000;
+  minutes.disabled = true;
+  byId('timer-toggle').textContent = 'Pause';
+  byId('timer-status').textContent = '';
+  interval = setInterval(tick, 200);
+  tick();
+});
 
-    <section id="home">
-        <div class="home-content">
-            <h3>Hello, I'm</h3>
-            <h1>Janith Madumal</h1>
-            <h3>Commerce Student & Tech Enthusiast</h3>
-            <p>19-year-old student from Badalkumbura, Sri Lanka. Passionate about finance, business accounting, and building useful web tools.</p>
-            <div class="btn-box">
-                <a href="#contact" class="btn">Get in Touch</a>
-                <a href="#cv" class="btn btn-sec">View CV</a>
-            </div>
-        </div>
-    </section>
+const storedTasks = read('janith-revision', []);
+const tasks = Array.isArray(storedTasks) ? storedTasks.filter(task => task && typeof task.text === 'string') : [];
+const taskStatus = byId('task-status');
+function saveTasks() {
+  const completed = tasks.filter(task => task.done).length;
+  const progress = tasks.length ? completed + ' of ' + tasks.length + ' completed.' : '';
+  const saved = save('janith-revision', tasks);
+  taskStatus.textContent = saved ? progress : (progress + ' Browser storage is unavailable.').trim();
+}
+function drawTasks() {
+  const list = byId('tasks');
+  list.replaceChildren();
+  tasks.forEach((task, index) => {
+    const row = document.createElement('li');
+    const label = document.createElement('label');
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = task.done;
+    checkbox.addEventListener('change', () => { task.done = checkbox.checked; saveTasks(); });
+    const title = document.createElement('span');
+    title.textContent = task.text;
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = 'Remove';
+    remove.setAttribute('aria-label', 'Remove ' + task.text);
+    remove.addEventListener('click', () => {
+      tasks.splice(index, 1);
+      drawTasks();
+      saveTasks();
+      (list.querySelectorAll('button')[index] || byId('topic')).focus();
+    });
+    label.append(checkbox, title);
+    row.append(label, remove);
+    list.append(row);
+  });
+}
+drawTasks();
+saveTasks();
+byId('revision').addEventListener('submit', event => {
+  event.preventDefault();
+  const input = byId('topic');
+  const topic = input.value.trim();
+  if (!topic) { taskStatus.textContent = 'Enter a revision topic.'; return; }
+  tasks.push({text:topic, done:false});
+  input.value = '';
+  drawTasks();
+  saveTasks();
+  input.focus();
+});
 
-    <section id="about">
-        <h2 class="heading">About Me</h2>
-        <div class="card" style="max-width: 800px;">
-            <p style="margin-bottom: 12px;">
-                I completed my G.C.E. Advanced Level in 2025 under the Commerce stream (Accounting A, Business Studies B, ICT C) with Monaragala District Rank 100.
-            </p>
-            <p>
-                Currently pursuing Chartered Accounting (CA) Level 1 and preparing for my management degree at Rajarata University.
-            </p>
-        </div>
-    </section>
-
-    <section id="projects">
-        <h2 class="heading">CBT Exam Simulators</h2>
-        <div class="grid-container">
-            <div class="card">
-                <h3>CA Sri Lanka BL-25-1 Simulator</h3>
-                <p>Fundamentals of Financial Reporting CBT exam simulator with randomized questions and instant scoring.</p>
-                <a href="CA_SriLanka_BL251_Fundamentals_Financial_Reporting_CBT_Simulator.html" target="_blank" class="btn" style="padding: 6px 14px; font-size: 13px;">Open Simulator</a>
-            </div>
-            
-            <div class="card">
-                <h3>CA Sri Lanka BL-25-4 Simulator</h3>
-                <p>Business Fundamentals, Law & Tax interactive real-time CBT exam simulator.</p>
-                <a href="CA_SriLanka_BL254_CBT_Real_Exam_Simulator_Sinhala.html" target="_blank" class="btn" style="padding: 6px 14px; font-size: 13px;">Open Simulator</a>
-            </div>
-        </div>
-    </section>
-
-    <section id="cv">
-        <h2 class="heading">Curriculum Vitae (CV)</h2>
-        <p style="color: var(--text-muted); margin-bottom: 15px;">ඔබට පහතින් මගේ CV එක සෘජුවම බලාගන්න හෝ Download කරගන්න පුළුවන්:</p>
-        <div style="margin-bottom: 15px;">
-            <a href="Janith_Madumal_CV.pdf" download class="btn" style="padding: 8px 16px; font-size: 13px;"><i class="fas fa-download"></i> Download CV</a>
-        </div>
-        <!-- Website එක තුළම PDF එක පෙන්වීමට iframe එක -->
-        <iframe src="Janith_Madumal_CV.pdf" class="cv-container">
-            Your browser does not support PDFs. <a href="Janith_Madumal_CV.pdf">Download PDF</a>
-        </iframe>
-    </section>
-
-    <section id="contact">
-        <h2 class="heading">Get in Touch</h2>
-        <form class="contact-form" id="contact-form">
-            <div class="form-group">
-                <input type="text" id="user_name" placeholder="Your Name" required>
-            </div>
-            <div class="form-group">
-                <input type="email" id="user_email" placeholder="Your Email" required>
-            </div>
-            <div class="form-group">
-                <textarea id="user_message" placeholder="Your Message..." required></textarea>
-            </div>
-            <button type="submit" class="btn" style="width: 100%;">Send Message</button>
-        </form>
-
-        <div class="social-icons">
-            <a href="https://facebook.com/Janith Madumal" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="https://instagram.com/_itz._.janiya_" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="https://tiktok.com/@_itz._.janiya" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
-        </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 Janith Madumal. All Rights Reserved.</p>
-    </footer>
-
-    <script>
-        // 1. Mobile Menu Toggle
-        const menuIcon = document.getElementById('menu-icon');
-        const navbar = document.getElementById('navbar');
-        menuIcon.addEventListener('click', () => {
-            navbar.classList.toggle('active');
-        });
-
-        // 2. Theme Toggle
-        const themeToggle = document.getElementById('theme-toggle');
-        const themeIcon = themeToggle.querySelector('i');
-        themeToggle.addEventListener('click', () => {
-            if (document.documentElement.getAttribute('data-theme') === 'dark') {
-                document.documentElement.removeAttribute('data-theme');
-                themeIcon.className = 'fas fa-moon';
-            } else {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                themeIcon.className = 'fas fa-sun';
-            }
-        });
-
-        // 3. Live Clock
-        function updateClock() {
-            const now = new Date();
-            let hours = now.getHours();
-            let minutes = now.getMinutes();
-            let seconds = now.getSeconds();
-            let ampm = hours >= 12 ? 'PM' : 'AM';
-            hours = hours % 12 || 12;
-            minutes = minutes < 10 ? '0' + minutes : minutes;
-            seconds = seconds < 10 ? '0' + seconds : seconds;
-            document.getElementById('time-display').textContent = `${hours}:${minutes}:${seconds} ${ampm}`;
-        }
-        setInterval(updateClock, 1000);
-        updateClock();
-
-        // 4. EmailJS Setup
-        (function() {
-            emailjs.init("wJ-Xok6dB93S48oql"); 
-        })();
-
-        document.getElementById('contact-form').addEventListener('submit', function(event) {
-            event.preventDefault();
-            alert("Thank you! Your message has been sent successfully.");
-            this.reset();
-        });
-    </script>
+byId('year').textContent = new Date().getFullYear();
+if (location.hostname !== 'janith196.github.io') {
+  document.querySelectorAll('[data-existing]').forEach(link => {
+    link.href = new URL(link.getAttribute('href'), 'https://janith196.github.io/');
+  });
+}
+</script>
 </body>
 </html>
